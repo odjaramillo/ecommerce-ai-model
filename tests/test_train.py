@@ -207,6 +207,7 @@ def test_train_refits_on_train_plus_val_and_evaluates_test_once(tmp_path, monkey
     """Verify train() refits best config on Train+Val and evaluates Test exactly once."""
     artifact_path = tmp_path / "ecommerce_pipeline.pkl"
     monkeypatch.setattr(train, "ARTIFACT_PATH", artifact_path)
+    monkeypatch.setattr(train, "CONFIG_PATH", tmp_path / "model_config.json")
 
     stub = TrackingStub()
     with patch("src.train.build_model_pipeline", return_value=stub):
@@ -238,6 +239,7 @@ def test_model_artifact_created_after_training(tmp_path, monkeypatch):
     """Verify model artifact is created after training with manual search."""
     artifact_path = tmp_path / "ecommerce_pipeline.pkl"
     monkeypatch.setattr(train, "ARTIFACT_PATH", artifact_path)
+    monkeypatch.setattr(train, "CONFIG_PATH", tmp_path / "model_config.json")
 
     with patch("src.train.build_model_pipeline", return_value=StubPipeline()):
         with patch("src.train.load_data") as mock_load_data:
