@@ -14,8 +14,6 @@ On the held-out test set (1,850 sessions) the model finds **199 of 286 buyers**,
 
 Accuracy says little here. Only 15.5% of the sessions end in a purchase, so a model that always answers "no purchase" already scores 84.5%. That is why the search optimizes F1.
 
-> **Known issue:** the trained model in this repository is the one measured above, but `artifacts/model_config.json` holds a wrong threshold (0.10) that a test run wrote. With that value the API raises 374 false alarms on the same test set. Until the [open fix](https://github.com/odjaramillo/ecommerce-ai-model/pulls) is merged, set `"threshold": 0.36` in that file.
-
 ## Decisions
 
 - **The threshold is 0.36, not 0.5.** It was chosen on the validation set to get the best F1. With it, the model finds 199 buyers in the test set. With 0.5 it finds 150.
